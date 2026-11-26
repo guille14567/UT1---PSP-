@@ -1,0 +1,10 @@
+public class HiloR1Ejecutar {
+    public static void main(String[] args) {
+
+        HiloParImpar xx = new HiloParImpar(1);
+        new Thread(xx).start();
+
+        HiloParImpar	yy = new HiloParImpar(2);
+        new Thread(yy).start();
+    }
+}
