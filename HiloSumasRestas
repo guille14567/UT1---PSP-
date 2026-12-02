@@ -2,63 +2,45 @@ package h2;
 
 public class HiloSumasRestas implements Runnable
 {
-    private static int numero = 1000;
+    private static int numero=1000;
     private int numveces;
     private String operacion;
-    //Constructor de la clase
-    public HiloSumasRestas(int numveces, String operacion)
-    {
 
+    //Constructor de la clase
+    public HiloSumasRestas (int numveces, String operacion)
+    {
         this.numveces = numveces;
         this.operacion = operacion;
     }
 
-    //Incrementará numero el numvece indicado
-    public int incrementar(int numveces)
+    public  synchronized int incrementar (int numveces)
     {
         numero = numero + numveces;
+        System.out.println(numero);
         return numero;
     }
 
-    //Decrementará numero el numvece indicado
-    public int decrementar(int numveces)
+    public  synchronized int decrementar (int numveces)
     {
         numero = numero - numveces;
+        System.out.println(numero);
         return numero;
     }
 
-    public synchronized void run()
+    @Override
+    public void run()
     {
-        if (getOperacion().equals("+"))
+        if (operacion.equals("+")){
+            incrementar(numveces);
+        } else if (operacion.equals("-"))
         {
-            incrementar(getNumveces());
-        }else{
-            decrementar(getNumveces());
+            decrementar(numveces);
         }
-
-        System.out.println(numero);
-    }
-
-
-    public int getNumveces()
-    {
-        return numveces;
-    }
-
-    public String getOperacion()
-    {
-        return operacion;
     }
 }
 
-
 a) ¿Cuál es el resultado de la ejecución?
-1100
-1000
-1001
-1000
-
-Ya que suma 100, resta 100, suma 1 y vuelve a restar 1
+Va cambiando el resultado ya que el orden de ejecucion no siempre es el mismo.    
 
 
 b) Modificar el programa para que el resultado final sea siempre 900
