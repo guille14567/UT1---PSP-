@@ -1,0 +1,30 @@
+package h3;
+
+public class HiloCajeroAutomatico {
+
+    public static void main(String[] args)
+    {
+        CuentaBancaria cuenta1 = new CuentaBancaria();
+        HiloIngresarDinero padre = new HiloIngresarDinero(cuenta1, "Padre", 200);
+        Thread hiloPadre = new Thread(padre);
+
+        HiloSacarDinero madre = new HiloSacarDinero(cuenta1, "Madre", 800);
+        Thread hiloMadre = new Thread(madre);
+
+        HiloIngresarDinero hijo1 = new HiloIngresarDinero(cuenta1, "Hijo 1", 300);
+        Thread hiloHijo1 = new Thread(hijo1);
+
+        HiloSacarDinero hijo2 = new HiloSacarDinero(cuenta1, "Hijo 2", 800);
+        Thread hiloHijo2 = new Thread(hijo2);
+
+        HiloSacarDinero abuelo = new HiloSacarDinero(cuenta1, "Abuelo", 600);
+        Thread hiloAbuelo = new Thread(abuelo);
+
+        hiloPadre.start();
+        hiloMadre.start();
+        hiloHijo1.start();
+        hiloHijo2.start();
+        hiloAbuelo.start();
+
+    }
+}
