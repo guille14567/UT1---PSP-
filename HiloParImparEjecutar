@@ -8,13 +8,35 @@ public class HiloR1Ejecutar
         Thread hilo = new Thread(xx);
         hilo.start();
 
-
         HiloParImpar yy = new HiloParImpar(2);
         Thread hilo2 = new Thread(yy);
         hilo2.start();
-
-
-
     }
 }
+
+a) Modificar el programa para que muestre siempre los impares en primer lugar
+
+package h1;
+
+public class HiloR1Ejecutar
+{
+    public static void main(String[] args)
+    {
+        HiloParImpar xx = new HiloParImpar(1);
+        Thread hilo = new Thread(xx);
+
+        HiloParImpar yy = new HiloParImpar(2);
+        Thread hilo2 = new Thread(yy);
+
+        hilo2.start();
+        try
+        {
+            hilo2.join();
+        }catch(Exception e){System.out.println(e);}
+
+        hilo.start();
+    }
+}
+
+Para conseguir que se ejecuten primero los impares, haremos un join en el hilo2
 
