@@ -1,0 +1,89 @@
+package h2;
+
+public class HiloSumasRestas implements Runnable
+{
+    private static int numero = 1000;
+    private int numveces;
+    private String operacion;
+    //Constructor de la clase
+    public HiloSumasRestas(int numveces, String operacion)
+    {
+
+        this.numveces = numveces;
+        this.operacion = operacion;
+    }
+
+    //Incrementará numero el numvece indicado
+    public int incrementar(int numveces)
+    {
+        numero = numero + numveces;
+        return numero;
+    }
+
+    //Decrementará numero el numvece indicado
+    public int decrementar(int numveces)
+    {
+        numero = numero - numveces;
+        return numero;
+    }
+
+    public synchronized void run()
+    {
+        if (getOperacion().equals("+"))
+        {
+            incrementar(getNumveces());
+        }else{
+            decrementar(getNumveces());
+        }
+
+        System.out.println(numero);
+    }
+
+
+    public int getNumveces()
+    {
+        return numveces;
+    }
+
+    public String getOperacion()
+    {
+        return operacion;
+    }
+}
+
+
+a) ¿Cuál es el resultado de la ejecución?
+1100
+1000
+1001
+1000
+
+Ya que suma 100, resta 100, suma 1 y vuelve a restar 1
+
+
+b) Modificar el programa para que el resultado final sea siempre 900
+
+package h2;
+
+public class HiloSumasRestasEjecutar
+{
+    public static void main(String[] args)
+    {
+        HiloSumasRestas	HiloSuma1 = new HiloSumasRestas(100,"+");
+        new Thread(HiloSuma1).start();
+
+        HiloSumasRestas	HiloResta2 = new HiloSumasRestas(100,"-");
+        new Thread(HiloResta2).start();
+
+        HiloSumasRestas	HiloSuma3 = new HiloSumasRestas(100,"-");
+        new Thread(HiloSuma3).start();
+
+    
+
+
+    }
+
+}
+
+
+Para que el resultado siempre sea 900, quitamos el hilo 4 y cambiamos el 3, para que reste 100.
