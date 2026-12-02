@@ -1,22 +1,25 @@
 package h2;
 
-public class HiloSumasRestasEjecutar
-{
+public class HiloSumasRestasEjecutar {
     public static void main(String[] args)
     {
-        HiloSumasRestas	HiloSuma1 = new HiloSumasRestas(100,"+");
-        new Thread(HiloSuma1).start();
-
-        HiloSumasRestas	HiloResta2 = new HiloSumasRestas(100,"-");
-        new Thread(HiloResta2).start();
-
-        HiloSumasRestas	HiloSuma3 = new HiloSumasRestas(100,"+");
-        new Thread(HiloSuma3).start();
-
-        HiloSumasRestas	HiloResta4 = new HiloSumasRestas(1, "-");
-        new Thread(HiloResta4).start();
+        HiloSumasRestas HiloSuma1 = new HiloSumasRestas(100,"+");
+        Thread hilo1 = new Thread(HiloSuma1);
 
 
+        HiloSumasRestas HiloResta2 = new HiloSumasRestas(100,"-");
+        Thread hilo2 = new Thread(HiloResta2);
+
+
+        HiloSumasRestas HiloSuma3 = new HiloSumasRestas(1,"+");
+        Thread hilo3 = new Thread(HiloSuma3);
+
+        HiloSumasRestas HiloResta4 = new HiloSumasRestas(1,"-");
+        Thread hilo4 = new Thread(HiloResta4);
+
+        hilo1.start();
+        hilo2.start();
+        hilo3.start();
+        hilo4.start();
     }
-
 }
