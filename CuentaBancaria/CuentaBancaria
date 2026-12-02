@@ -1,0 +1,47 @@
+package h3;
+
+class CuentaBancaria {
+    //Saldo inicial de la cuenta
+    int saldo = 1000;
+
+    //método sacarDinero:
+    // nombre -> persona que realiza la operación
+    //importe -> cantidad a retirar
+    synchronized void sacarDinero (String nombre, int importe)
+    {
+        if (saldo < importe){
+            System.out.println(nombre + " no puede sacar " + importe + "€");
+            return;
+        }else {
+            saldo = saldo - importe;
+            System.out.println(nombre + " sacó " + importe);
+            System.out.println("Saldo actual: " + saldo);
+        }
+
+        //Después de la operación dormir el hilo
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    //método ingresarDinero
+    //nombre -> persona que realiza la operación
+    //importe -> cantidad a retirar
+    synchronized void ingresarDinero (String nombre, int importe)
+    {
+        saldo = saldo + importe;
+        System.out.println(nombre + " ingresó " + importe);
+        System.out.println("Saldo actual: " + saldo);
+        //Después de la operación dormir el hilo
+        try {
+            Thread.sleep(1000);
+        }
+        catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+}
