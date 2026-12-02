@@ -1,0 +1,22 @@
+package h2;
+
+public class HiloSumasRestasEjecutar
+{
+    public static void main(String[] args)
+    {
+        HiloSumasRestas	HiloSuma1 = new HiloSumasRestas(100,"+");
+        new Thread(HiloSuma1).start();
+
+        HiloSumasRestas	HiloResta2 = new HiloSumasRestas(100,"-");
+        new Thread(HiloResta2).start();
+
+        HiloSumasRestas	HiloSuma3 = new HiloSumasRestas(100,"+");
+        new Thread(HiloSuma3).start();
+
+        HiloSumasRestas	HiloResta4 = new HiloSumasRestas(1, "-");
+        new Thread(HiloResta4).start();
+
+
+    }
+
+}
