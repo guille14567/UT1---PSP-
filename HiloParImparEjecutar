@@ -1,10 +1,20 @@
-public class HiloR1Ejecutar {
-    public static void main(String[] args) {
+package h1;
 
+public class HiloR1Ejecutar
+{
+    public static void main(String[] args)
+    {
         HiloParImpar xx = new HiloParImpar(1);
-        new Thread(xx).start();
+        Thread hilo = new Thread(xx);
+        hilo.start();
 
-        HiloParImpar	yy = new HiloParImpar(2);
-        new Thread(yy).start();
+
+        HiloParImpar yy = new HiloParImpar(2);
+        Thread hilo2 = new Thread(yy);
+        hilo2.start();
+
+
+
     }
 }
+
