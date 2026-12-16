@@ -1,0 +1,24 @@
+package GYm;
+
+public class Cliente extends Thread{
+
+    String nombreCLiente;
+    Sala sala;
+
+    public Cliente(String nombreCLiente, Sala sala) {
+        this.nombreCLiente = nombreCLiente;
+        this.sala = sala;
+    }
+
+    @Override
+    public void run() {
+
+        sala.entrar(nombreCLiente);
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        sala.salir(nombreCLiente);
+    }
+}
