@@ -1,0 +1,44 @@
+package GYm;
+
+public class Sala {
+    int aforo ;
+    boolean llena = false;
+
+    public Sala(int aforo) {
+        this.aforo = aforo;
+    }
+
+    public synchronized void entrar (String nombreCliente) {
+
+
+        while (llena) {
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+            System.out.println(nombreCliente + " entra en la sala ");
+            aforo = aforo - 1;
+
+            if (aforo == 0) {
+                llena = true;
+            }
+
+        }
+
+
+
+    public synchronized void salir (String nombreCliente) {
+
+
+        System.out.println(nombreCliente + " sale de la sala ");
+        aforo = aforo +1;
+        llena = false;
+        notifyAll();
+
+    }
+
+
+
+}
