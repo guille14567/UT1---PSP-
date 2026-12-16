@@ -1,0 +1,25 @@
+package HilosSuper;
+
+public class SuperMian
+{
+    public static void main(String[] args) {
+
+        Caja c1 = new Caja(1);
+        Caja c2 = new Caja(2);
+        Caja c3 = new Caja(3);
+
+        Caja[] cajas = {c1, c2, c3};
+
+        Cliente[] clientes = new Cliente[15];
+
+        for (int i = 0; i < 15; i++) {
+            clientes[i] = new Cliente(i + 1, cajas);
+        }
+
+        for (int i = 0; i < 15; i++) {
+                clientes[i].start();
+        }
+
+        System.out.println("Supermercado cerrado.");
+    }
+}
