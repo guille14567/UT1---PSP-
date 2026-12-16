@@ -1,25 +1,65 @@
-package HilosSuper;
+import superm.Caja;
+import superm.Cliente;
 
-public class SuperMian
-{
-    public static void main(String[] args) {
+void main() throws InterruptedException {
 
-        Caja c1 = new Caja(1);
-        Caja c2 = new Caja(2);
-        Caja c3 = new Caja(3);
+    Caja c1 = new Caja("superm.Caja 1");
+    Caja c2 = new Caja("superm.Caja 2");
+    Caja c3 = new Caja("superm.Caja 3");
 
-        Caja[] cajas = {c1, c2, c3};
+    Caja[] cajas = {c1,c2,c3};
 
-        Cliente[] clientes = new Cliente[15];
+    Cliente cl1 = new Cliente(1, cajas);
+    Cliente cl2 = new Cliente(2, cajas);
+    Cliente cl3 = new Cliente(3, cajas);
+    Cliente cl4 = new Cliente(4, cajas);
+    Cliente cl5 = new Cliente(5, cajas);
+    Cliente cl6 = new Cliente(6, cajas);
+    Cliente cl7 = new Cliente(7, cajas);
+    Cliente cl8 = new Cliente(8, cajas);
+    Cliente cl9 = new Cliente(9, cajas);
+    Cliente cl10 = new Cliente(10, cajas);
+    Cliente cl11 = new Cliente(11, cajas);
+    Cliente cl12 = new Cliente(12, cajas);
+    Cliente cl13 = new Cliente(13, cajas);
+    Cliente cl14 = new Cliente(14, cajas);
+    Cliente cl15 = new Cliente(15, cajas);
 
-        for (int i = 0; i < 15; i++) {
-            clientes[i] = new Cliente(i + 1, cajas);
-        }
+    cl1.start();
+    cl2.start();
+    cl3.start();
+    cl4.start();
+    cl5.start();
+    cl6.start();
+    cl7.start();
+    cl8.start();
+    cl9.start();
+    cl10.start();
+    cl11.start();
+    cl12.start();
+    cl13.start();
+    cl14.start();
+    cl15.start();
 
-        for (int i = 0; i < 15; i++) {
-                clientes[i].start();
-        }
+    cl1.join();
+    cl2.join();
+    cl3.join();
+    cl4.join();
+    cl5.join();
+    cl6.join();
+    cl7.join();
+    cl8.join();
+    cl9.join();
+    cl10.join();
+    cl11.join();
+    cl12.join();
+    cl13.join();
+    cl14.join();
+    cl15.join();
 
-        System.out.println("Supermercado cerrado.");
-    }
+
+
+    System.out.println("Supermercado cerrado");
+
 }
+
