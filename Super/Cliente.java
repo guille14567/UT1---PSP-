@@ -1,24 +1,27 @@
-package HilosSuper;
-
-
-import java.util.Random;
+package superm;
 
 public class Cliente extends Thread {
 
-    private int numero;
-    private Caja[] cajas;
-    int numeroCaja;
+    int numeroCLiente;
+    Caja[] cajas;
+     int numeroCaja;
 
-    public Cliente(int numero, Caja[] cajas) {
-        this.numero = numero;
+
+
+    public Cliente(int numeroCLiente, Caja[] cajas) {
+        this.numeroCLiente = numeroCLiente;
         this.cajas = cajas;
-        Random random = new Random();
+         Random random = new Random();
         numeroCaja = random.nextInt(3) + 1;
     }
 
     @Override
-    public void run() {
+    public void run()
+    {
+ ;
+        cajas[numeroCaja].atender(numeroCLiente);
 
-        cajas[numeroCaja].atender(numero);
     }
+
 }
+
