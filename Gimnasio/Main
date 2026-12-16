@@ -1,0 +1,78 @@
+package GYm;
+
+public class Main {
+    static void main() throws InterruptedException {
+        Sala sala = new Sala(5);
+
+        Cliente c1 = new Cliente("Cliente 1", sala);
+        Cliente c2 = new Cliente("Cliente 2", sala);
+        Cliente c3 = new Cliente("Cliente 3", sala);
+        Cliente c4 = new Cliente("Cliente 4", sala);
+        Cliente c5 = new Cliente("Cliente 5", sala);
+        Cliente c6 = new Cliente("Cliente 6", sala);
+        Cliente c7 = new Cliente("Cliente 7", sala);
+        Cliente c8 = new Cliente("Cliente 8", sala);
+        Cliente c9 = new Cliente("Cliente 9", sala);
+        Cliente c10 = new Cliente("Cliente 10", sala);
+        Cliente c11 = new Cliente("Cliente 11", sala);
+        Cliente c12 = new Cliente("Cliente 12", sala);
+        Cliente c13 = new Cliente("Cliente 13", sala);
+        Cliente c14 = new Cliente("Cliente 14", sala);
+        Cliente c15 = new Cliente("Cliente 15", sala);
+        Cliente c16 = new Cliente("Cliente 16", sala);
+        Cliente c17 = new Cliente("Cliente 17", sala);
+        Cliente c18 = new Cliente("Cliente 18", sala);
+        Cliente c19 = new Cliente("Cliente 19", sala);
+        Cliente c20 = new Cliente("Cliente 20", sala);
+
+
+        c1.start();
+        c2.start();
+        c3.start();
+        c4.start();
+        c5.start();
+        c6.start();
+        c7.start();
+        c8.start();
+        c9.start();
+        c10.start();
+        c11.start();
+        c12.start();
+        c13.start();
+        c14.start();
+        c15.start();
+        c16.start();
+        c17.start();
+        c18.start();
+        c19.start();
+        c20.start();
+
+
+
+        c1.join();
+      c2.join();
+        c3.join();
+      c4.join();
+       c5.join();
+        c6.join();
+        c7.join();
+        c8.join();
+        c9.join();
+        c10.join();
+        c11.join();
+        c12.join();
+        c13.join();
+        c14.join();
+        c15.join();
+        c16.join();
+        c17.join();
+        c18.join();
+        c19.join();
+       c20.join();
+
+
+    }
+
+
+
+}
