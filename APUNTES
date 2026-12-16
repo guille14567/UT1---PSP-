@@ -1,0 +1,103 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/wait.h>
+#include <signal.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <string.h>
+#include <time.h>
+
+
+srand(time(NULL));
+int numero = rand() % 100 + 1;
+
+rand() % (max - min + 1) + min; //entre dos numeros
+
+
+pid_t p2,p3,p4;
+p2 = fork();
+
+if (pid == 0) {
+    // Código del HIJO
+}
+else {
+    // Código del PADRE
+}
+
+
+SEÑALES
+
+Las señales permiten que un proceso avise a otro.
+Señales más importantes
+SIGINT	Interrupción (Ctrl+C)
+SIGTERM	Solicitar finalización
+SIGKILL	Finalización forzada
+SIGUSR1	Señal personalizada 1
+SIGUSR2	Señal personalizada 2
+SIGALRM	Alarma
+
+Enviar una señal kill(pid, SIGUSR1);
+
+
+Crear una FIFO
+const char *fifo = "canal_num";
+
+mkfifo(fifo, 0666);
+
+Abrir una FIFO
+int fd = open(fifo, O_WRONLY);
+
+Para escribir.
+int fd = open(fifo, O_RDONLY);
+
+Para leer.
+Escribir
+int numero = 25;
+
+write(fd, &numero, sizeof(numero));
+
+close(fd);
+
+MUY IMPORTANTE:
+- O_WRONLY: solo escritura.
+- O_RDONLY: solo lectura.
+- O_RDWR: lectura y escritura.
+- write(): envía datos.
+- read(): recibe datos.
+- close(): cierra el descriptor.
+
+PIPES
+
+int tuberia[2];
+
+pipe(tuberia);
+
+pid_t pid = fork();
+
+if (pid == 0) {
+
+    close(tuberia[0]);
+
+    int numero = 50;
+
+    write(tuberia[1], &numero, sizeof(numero));
+
+    close(tuberia[1]);
+
+}
+else {
+
+    close(tuberia[1]);
+
+    int numero;
+
+    read(tuberia[0], &numero, sizeof(numero));
+
+    printf("Recibido: %d\n", numero);
+
+    close(tuberia[0]);
+
+    wait(NULL);
+}
+
