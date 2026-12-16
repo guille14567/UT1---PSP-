@@ -1,17 +1,17 @@
-package HilosSuper;
+package superm;
 
 public class Caja {
 
-    private boolean ocupada = false;
-    private int numero;
+    String numeroCaja;
+    boolean libre = true;
 
-    public Caja(int numero) {
-        this.numero = numero;
+    public Caja(String numeroCaja) {
+        this.numeroCaja = numeroCaja;
     }
 
-    public synchronized void atender(int cliente) {
+   public synchronized void atender (int numeroCLiente)  {
 
-        while (ocupada) {
+        while (!libre) {
             try {
                 wait();
             } catch (InterruptedException e) {
@@ -19,20 +19,21 @@ public class Caja {
             }
         }
 
-        ocupada = true;
+        libre = false;
 
-        System.out.println("Caja " + numero + " atendiendo al cliente " + cliente);
+        System.out.println(numeroCaja + " atendiendo al cliente " + numeroCLiente);
 
         try {
             Thread.sleep(5000);
-        } catch (InterruptedException e) {
+        }catch (InterruptedException i ){
             return;
         }
 
-        System.out.println("Caja " + numero + " terminó con el cliente " + cliente);
+        System.out.println(numeroCaja + " terminó de antender al cliente " + numeroCLiente);
 
-        ocupada = false;
+        libre = true;
 
         notifyAll();
+
     }
 }
